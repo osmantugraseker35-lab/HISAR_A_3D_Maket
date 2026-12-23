@@ -74,6 +74,8 @@ Palet yuvalarının altında cidar yaklaşık 1 mm'dir, pimi zorlamayın.
 4. Direği arkaya, radarı direğin üstüne takın.
 5. Maketi standa oturtun; paletler yuvalarına girer.
 
+**Yapıştırma.** Paletlerin, üst gövdenin, fırlatma kutularının ve direğin pimlerine yapıştırıcı sürün. Radarı yapıştırmayın, dönsün diye serbest kalır. Maketi de standa yapıştırmayın.
+
 ![parçalar](render_parcalar.png)
 
 | ![ön yakın plan](render_detay_on.png) | ![arka yakın plan](render_detay_arka.png) |
