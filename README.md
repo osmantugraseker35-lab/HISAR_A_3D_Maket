@@ -48,6 +48,7 @@ Bu araçta döner kule yoktur. Maketin dönen kısmı radardır: yuvarlak pimle 
 
 0,4 mm uç, 0,12 mm katman, 3 duvar, %15 dolgu, destek yok. OrcaSlicer ile A1 mini ve Ender-3 V3 SE profillerinde hata ve "floating" uyarısı olmadan dilimlendi.
 Palet parçalarında tekerlerin arkasındaki gövde kısa köprülerle basılır. Antenler 1,2 mm çapındadır, sökerken dikkat edin.
+`7_direk` (55 mm) ve `8_radar` (36 mm) uzun ve dar tabanlıdır, kenarlık (brim) ekleyin.
 `renksiz_STL` tek renk baskı içindir, renkli dosyalar `renkli_OBJ` ve `renkli_GLB` içindedir.
 
 ## Geçmeler
