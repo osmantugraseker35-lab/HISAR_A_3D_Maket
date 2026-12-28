@@ -3,7 +3,7 @@ Boy 7.0 m, en 3.9 m (firlatma kutulari dahil), govde tavani 2.2 m. Diger oranlar
 fotograflarindan oranlamadir.
 Koordinatlar mm. X: arkadan buruna, Y: sol (+Y), Z: yukari, z=0 yer.
 """
-import os, sys
+import math, os, sys
 import numpy as np
 from manifold3d import Manifold, CrossSection
 from ortak import *
@@ -325,7 +325,7 @@ mekanik = union(dikme) + union(ic_ek)
 tek_kutu = kutu_ + mekanik
 
 D_KUT, K_KUT = d_sect(2.0, 1.4), r_sect(5.0, 3.4)
-kutular, kutu_renk = {}, {}
+kutular, kutu_renk, kutu_ana = {}, {}, {}
 for ad, s in (("kutu_sol", 1), ("kutu_sag", -1)):
     ayna = (lambda m: m) if s > 0 else (lambda m: m.mirror([0, 1, 0]))
     za, zb = (18.6, 26.0) if s > 0 else (26.0, 18.6)                  # sol/sag karismasin
@@ -341,6 +341,7 @@ for ad, s in (("kutu_sol", 1), ("kutu_sag", -1)):
     ana = ayna(kutu_)
     kutu_renk[ad] = {"koyuyesil": (ana ^ bantlar) - isaret, "kamyesil": ana - bantlar - isaret, "krem": ana ^ isaret,
                      "koyu": ayna(mekanik) - ana + pim}
+    kutu_ana[ad] = ana
 
 # ------------------------------------------------------------ DIREK (kule) ve elektro-optik baslik
 kesit = cs([(-2.5, -2.5), (2.5, -2.5), (2.5, 0.9), (0.9, 2.5), (-2.5, 2.5)])
@@ -432,19 +433,112 @@ for j in J:
 # ------------------------------------------------------------ parcalar
 
 
-def boya(m, ozel, ana="yesil"):
+# ------------------------------------------------------------ kamuflaj
+# Uc renk: yesil zemin, kahverengi ve siyah. Lekeler uc boyutlu, kenardan tavana donerek gecer.
+# Yalniz govde ve firlatma kutulari; direk, radar ve yuruyus takimi duz. (x, y, z, rx, ry, rz)
+KAHVE = [(3, -21, 24, 9, 8, 10), (46, -20, 13, 14, 8, 7), (86, -21, 15, 11, 8, 7),          # sag yan
+         (14, 21, 17, 12, 8, 8), (58, 21, 25, 11, 8, 9), (93, 20, 18, 9, 8, 7),             # sol yan
+         (61, 8, 31, 11, 10, 5), (15, -8, 31, 12, 10, 5), (95, 10, 17, 8, 9, 7), (0, 11, 26, 7, 9, 7),
+         (44, -25, 47, 8, 6, 6), (30, -25, 57, 7, 6, 5), (44, 25, 47, 8, 6, 6), (30, 25, 57, 7, 6, 5)]
+KARA = [(19, -21, 22, 12, 8, 9), (66, -21, 24, 11, 8, 11), (75, -21, 16, 9, 8, 6),
+        (32, 21, 23, 11, 8, 9), (76, 21, 18, 12, 8, 8), (2, 21, 29, 7, 8, 6),
+        (36, 12, 31, 10, 9, 5), (74, -10, 31, 10, 9, 5), (8, 10, 31, 8, 9, 5),
+        (88, -4, 23, 9, 9, 8), (93, -15, 12, 7, 8, 7), (0, -8, 18, 7, 9, 8),
+        (31, -25, 30, 9, 6, 6), (41, -25, 27, 7, 6, 6), (43, -25, 67, 9, 6, 6), (32, -25, 70, 7, 6, 5),
+        (31, 25, 30, 9, 6, 6), (41, 25, 27, 7, 6, 6), (43, 25, 67, 9, 6, 6), (32, 25, 70, 7, 6, 5)]
+
+
+def lekeler(lst):
+    def alan(x, y, z):
+        en = 4.0
+        for a, b, c, p, q, t in lst:
+            d = ((x - a) / p) ** 2 + ((y - b) / q) ** 2 + ((z - c) / t) ** 2
+            if d < en:
+                en = d
+        return (1.0 - math.sqrt(en) + 0.2 * math.sin(0.33 * x + 0.25 * z + 1.0) * math.sin(0.31 * y - 0.29 * x)
+                + 0.12 * math.sin(0.47 * z + 0.41 * y + 0.17 * x))
+    return Manifold.level_set(alan, [-10, -34, 0, 108, 34, 80], 1.0)
+
+
+kahve, kara = lekeler(KAHVE), lekeler(KARA)
+
+
+def adalar(m, hacim, en_kucuk=8.0):
+    """m yuzeyinde hacmin icinde veya disinda kalan kucuk boya adaciklarinin kutulari."""
+    m = m.as_original()
+    kutucuk = []
+    for parca in (m ^ hacim, m - hacim):
+        g = parca.to_mesh()
+        v = np.asarray(g.vert_properties)[:, :3]
+        t = np.asarray(g.tri_verts)
+        yuz = np.zeros(len(t), bool)                                    # m'nin kendi yuzeyinden gelen ucgenler
+        sinir = list(g.run_index)
+        for i, kimlik in enumerate(g.run_original_id):
+            if kimlik == m.original_id():
+                yuz[sinir[i] // 3:sinir[i + 1] // 3] = True
+        t = t[yuz]
+        _, es = np.unique(v.round(3), axis=0, return_inverse=True)
+        es = es.reshape(-1)
+        kok = list(range(len(v)))
+
+        def bul(i):
+            while kok[i] != i:
+                kok[i] = kok[kok[i]]
+                i = kok[i]
+            return i
+        for a, b, c in es[t]:
+            kok[bul(b)] = bul(a)
+            kok[bul(c)] = bul(a)
+        alan = np.linalg.norm(np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]), axis=1) / 2
+        grup = np.array([bul(es[a]) for a in t[:, 0]])
+        for k in np.unique(grup):
+            if alan[grup == k].sum() < en_kucuk:
+                p = v[t[grup == k]].reshape(-1, 3)
+                lo, hi = p.min(0) - 0.05, p.max(0) + 0.05
+                kutucuk.append(box(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2]))
+    return kutucuk
+
+
+def temiz(m, hacim):
+    """Kucuk adaciklari cevresindeki renge katar."""
+    for _ in range(3):
+        k = adalar(m, hacim)
+        if not k:
+            break
+        k = union(k)
+        hacim = (hacim - k) + (k - hacim)
+    return hacim
+
+
+def boya(m, ozel, ana="yesil", lekeli=False):
     out, kalan = {}, m
     for renk, hacim in ozel:
         p = kalan ^ hacim
         out[renk] = p
         kalan -= p
+    if lekeli:
+        for renk, hacim in (("kara", temiz(m, kara)), ("kahve", temiz(m, kahve - kara))):
+            p = kalan ^ hacim
+            out[renk] = p
+            kalan -= p
     out[ana] = kalan
     return out
 
 
-ust_renk = boya(govde, [("cam", union(cam)), ("krem", union(krem)), ("kirmizi", union(kirmizi)), ("koyu", union(koyu) + jd.pin)])
+for ad, renk in kutu_renk.items():
+    ana = kutu_ana[ad]
+    for r, hacim in (("kara", temiz(ana, kara)), ("kahve", temiz(ana, kahve - kara))):
+        p = renk["koyuyesil"] ^ hacim
+        q = renk["kamyesil"] ^ hacim
+        renk[r] = p + q
+        renk["koyuyesil"] -= p
+        renk["kamyesil"] -= q
+
+
+ust_renk = boya(govde, [("cam", union(cam)), ("krem", union(krem)), ("kirmizi", union(kirmizi)), ("koyu", union(koyu) + jd.pin)],
+                lekeli=True)
 PARCALAR = {
-    "alt_govde": (alt, {"koyuyesil": alt}),
+    "alt_govde": (alt, boya(alt, [], lekeli=True)),
     "palet_sol": (birim["palet_sol"], birim_renk["palet_sol"]),
     "palet_sag": (birim["palet_sag"], birim_renk["palet_sag"]),
     "ust_govde": (govde, ust_renk),

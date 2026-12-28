@@ -91,7 +91,7 @@ Palet yuvalarının altında cidar yaklaşık 1 mm'dir, pimi zorlamayın.
 - Arka yüz: teslim edilen aracın yalnız rampası açık bir fotoğrafı görüldü. Kapalı rampa, kapı, menteşe ve arka kutuların biçimi yaklaşıktır.
 - Tavan yerleşimi eğik açılı fotoğraflardan tahmin edildi, üstten fotoğraf yoktur.
 - Ön köşelerdeki donanım sadeleştirildi. Teslimat fotoğraflarında uzaktan kumandalı istasyonda silah görülmediği için namlu konmadı.
-- Araçların bir kısmı düz yeşil, bir kısmı kamuflajlıdır. Maket düz yeşildir.
+- Araçların bir kısmı düz yeşil, bir kısmı kamuflajlıdır. Maket yeşil, kahverengi ve siyah üç renk kamuflajlıdır; gövde ve fırlatma kutuları lekeli, direk, radar ve palet takımı düzdür. Leke yerleri fotoğraflardan göz kararıdır. Kamuflaj yalnız renkli dosyalarda vardır, `renksiz_STL` baskısında elle boyanır.
 - Kutuların iç yüzündeki bağlantı ve kaldırma kolları basitleştirilmiştir.
 - Bilerek konmayanlar: firma ve ürün logoları, yazılar, bayrak, kablolar ve hortumlar.
 
