@@ -111,6 +111,9 @@ for x in (90.9, 93.9):                                               # alt on sa
 
 for y in (-10.6, 10.6):                                              # on alt kosedeki cer yuvasi kabarmasi
     alt += hull(cylx(90.0, 90.5, y, 9.4, 2.4), cylx(93.0, 95.2, y, 10.4, 1.9))
+    pah = [(y + 1.9 * np.cos(t), 10.4 + 1.9 * np.sin(t)) for t in np.linspace(np.pi, 2 * np.pi, 25)]
+    alt += Manifold.hull_points([(95.2, v, z) for v, z in pah] + [(101.4 - z, v, 6.2) for v, z in pah]
+                               + [(x, y + s * 1.9, z) for x, z in ((90.0, 6.2), (91.6, 8.0)) for s in (-1, 1)])   # alti 45 derece
 # ------------------------------------------------------------ UST GOVDE
 GX = 74.5                                                            # egik on sacin baslangici
 
