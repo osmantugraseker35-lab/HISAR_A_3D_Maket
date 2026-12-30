@@ -1,5 +1,7 @@
 # HİSAR A+ otonom fırlatma aracı: 1:72 3D baskı maketi
 
+> **Baskı öncesi** · [Güncel parça ayarları ve 3MF dosyaları](BASKI.md). Aşağıdaki yön, destek veya kenarlık önerileri farklıysa güncel tabloyu kullanın.
+
 > **Uyarı:** Resmi olmayan bir hobi maketidir. SSB, ASELSAN, ROKETSAN, FNSS, Türk Silahlı Kuvvetleri veya başka bir kurumla bağlantısı yoktur.
 > Ölçüler ve ayrıntılar kamuya açık sayfa ve fotoğraflardan çıkarılmıştır; teknik referans olarak kullanılmamalıdır.
 
