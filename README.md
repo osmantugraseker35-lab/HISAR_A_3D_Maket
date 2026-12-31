@@ -61,7 +61,7 @@ This vehicle has no rotating turret. The rotating part of the model is the radar
 
 ## Printing
 
-0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill, no supports. Sliced in OrcaSlicer with the A1 mini and Ender-3 V3 SE profiles with no errors and no "floating" warnings.
+0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill, supports on only for `2_palet_sol`, `3_palet_sag`, off for all other parts ([BASKI.md](BASKI.md)). Sliced in OrcaSlicer with the A1 mini and Ender-3 V3 SE profiles with no errors and no "floating" warnings.
 On the track parts the hull behind the wheels prints as short bridges. Antennas are 1.2 mm in diameter; take care when removing.
 `7_direk` (55 mm) and `8_radar` (36 mm) are tall with a narrow base; add a brim.
 `renksiz_STL` is for single-colour printing; the colour files are in `renkli_OBJ` and `renkli_GLB`.
@@ -178,7 +178,7 @@ Bu araçta döner kule yoktur. Maketin dönen kısmı radardır: yuvarlak pimle 
 
 ## Baskı
 
-0,4 mm uç, 0,12 mm katman, 3 duvar, %15 dolgu, destek yok. OrcaSlicer ile A1 mini ve Ender-3 V3 SE profillerinde hata ve "floating" uyarısı olmadan dilimlendi.
+0,4 mm uç, 0,12 mm katman, 3 duvar, %15 dolgu, destek yalnız `2_palet_sol`, `3_palet_sag` için açık, diğer parçalarda kapalı ([BASKI.md](BASKI.md)). OrcaSlicer ile A1 mini ve Ender-3 V3 SE profillerinde hata ve "floating" uyarısı olmadan dilimlendi.
 Palet parçalarında tekerlerin arkasındaki gövde kısa köprülerle basılır. Antenler 1,2 mm çapındadır, sökerken dikkat edin.
 `7_direk` (55 mm) ve `8_radar` (36 mm) uzun ve dar tabanlıdır, kenarlık (brim) ekleyin.
 `renksiz_STL` tek renk baskı içindir, renkli dosyalar `renkli_OBJ` ve `renkli_GLB` içindedir.
