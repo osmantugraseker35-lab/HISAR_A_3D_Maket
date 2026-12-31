@@ -81,6 +81,8 @@ def palet():
     aralik = union(c_xz(daire(x, TZ, TR + 0.45) - daire(x, TZ, TR), WOUT - 0.6, WOUT + 1) for x in TEKER)
     bant -= aralik
     teker -= bant
+    # bakla cukurunun arkasinda 0.25 cidar kaliyordu, ic kenar 0.2 kalinlasti
+    bant += c_xz(ic - ic.offset(-0.2, JoinType.Round, 2.0, 64), WIN, WOUT) - teker - aralik
     return bant - arka, teker, lastik, arka
 
 
