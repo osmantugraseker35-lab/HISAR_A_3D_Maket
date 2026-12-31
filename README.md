@@ -1,3 +1,135 @@
+[English](#english) · [Türkçe](#turkce)
+
+![3/4 görünüm](render_34.png)
+
+![montaj kesitleri](render_montaj.png)
+
+![parçalar](render_parcalar.png)
+
+| ![ön yakın plan](render_detay_on.png) | ![arka yakın plan](render_detay_arka.png) |
+|---|---|
+
+![stand](render_stand.png)
+
+<a id="english"></a>
+
+# HİSAR A+ autonomous launcher vehicle: 1:72 3D-printable model
+
+> **Before printing** · [Current per-part settings and 3MF files](BASKI.md). If the orientation, support or brim advice below differs, use the current table.
+
+> **Warning:** This is an unofficial hobby model. It is not connected with SSB, ASELSAN, ROKETSAN, FNSS, the Turkish Armed Forces or any other organisation.
+> Dimensions and details were taken from public pages and photos; do not use it as a technical reference.
+
+A static model of the tracked HİSAR A+ autonomous launcher vehicle, showing the exterior only. The launch boxes are upright in firing position.
+
+## Source for it being in service
+
+[AA, 10 July 2021: HİSAR A+ delivered with all its elements](https://www.aa.com.tr/tr/bilim-teknoloji/ssb-baskani-demir-hisar-a-tum-unsurlariyla-teslim-edildi-hisar-o-seri-uretime-gecme-asamasina-geldi/2300221).
+
+## Size (1:72)
+
+Length, width and hull height are from a secondary source ([Army Recognition](https://armyrecognition.com/military-products/army/air-defense-systems/air-defense-vehicles/hisar-a-short-range-surface-to-air-defense-missile-system-data)); the rest was scaled from 2021 photos.
+The mast height was taken so that roof to radar top is twice roof to box top (Star delivery photo).
+
+| | Real (approximate) | Model |
+|---|---|---|
+| Length | 7.0 m | 97.2 mm (102 with rear boxes and headlights) |
+| Width (including launch boxes) | 3.9 m | 54 mm |
+| Hull roof | 2.2 m | 30.6 mm |
+| Launch box length | 4.3 m (0.62 of hull length) | 60.2 mm |
+| Top of launch boxes | 5.3 m | 74 mm |
+| Top of radar (mast raised) | 8.5 m | 117.4 mm |
+| Road wheel diameter | 0.71 m | 9.8 mm |
+
+Stand 114 x 66 mm.
+
+## Parts
+
+| STL | Part | Print orientation |
+|---|---|---|
+| `1_alt_govde` | lower hull between the tracks | underside on the bed |
+| `2_palet_sol` | left track, 6 road wheels, drive sprocket, idler | outer face on the bed, pins up |
+| `3_palet_sag` | right track | same |
+| `4_ust_govde` | upper hull, front equipment, antennas | underside on the bed |
+| `5_kutu_sol` | two left launch boxes and lift arm | outer face on the bed, lying down |
+| `6_kutu_sag` | two right launch boxes | same |
+| `7_direk` | radar mast and electro-optical head | upright, base on the bed |
+| `8_radar` | rotating radar | upside down, top of the panel on the bed |
+| `9_stand` | stand | underside on the bed |
+
+This vehicle has no rotating turret. The rotating part of the model is the radar: it sits on the mast with a round pin and turns freely through 360 degrees.
+
+## Printing
+
+0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill, no supports. Sliced in OrcaSlicer with the A1 mini and Ender-3 V3 SE profiles with no errors and no "floating" warnings.
+On the track parts the hull behind the wheels prints as short bridges. Antennas are 1.2 mm in diameter; take care when removing.
+`7_direk` (55 mm) and `8_radar` (36 mm) are tall with a narrow base; add a brim.
+`renksiz_STL` is for single-colour printing; the colour files are in `renkli_OBJ` and `renkli_GLB`.
+
+## Joints
+
+Fixed joints have 0.13 mm clearance on each side, the radar pin 0.2 mm. Mouths are chamfered.
+
+| Joint | Pin | Insertion |
+|---|---|---|
+| Tracks, to lower hull from the side | D at the back, rectangle at the front | 4.5 mm |
+| Upper hull, to lower hull from above | D at the back, rectangle at the front | 4.5 mm |
+| Launch boxes, to upper hull from the side | D and rectangle, in reverse order on left and right | 4.5 mm |
+| Mast, to upper hull from above | square with clipped corner | 4.5 mm |
+| Radar, to mast from above | round (rotates) | 4.6 mm |
+
+The wall under the track sockets is about 1 mm; do not force the pin.
+
+## Assembly order
+
+1. Fit the tracks to the lower hull from the side. The D pin goes at the back.
+2. Seat the upper hull on the pins of the lower hull.
+3. Fit the launch boxes from the sides. Left and right cannot be swapped.
+4. Fit the mast at the back and the radar on top of the mast.
+5. Seat the model on the stand; the tracks go into their recesses.
+
+**Gluing.** Apply glue to the pins of the tracks, upper hull, launch boxes and mast. Do not glue the radar; it stays free to turn. Do not glue the model to the stand either.
+
+## Uncertainties
+
+- The dimensions are not official. Box, mast and radar sizes are photo proportions.
+- Mast length comes out differently from photo to photo: the same ratio is 1.6 in the DefenceTurk side photo by raw measurement, about 1.8 with perspective correction; 2.0 in the Star photo.
+- Rear face: only one photo of the delivered vehicle, with the ramp open, was seen. The shape of the closed ramp, door, hinges and rear boxes is approximate.
+- The roof layout was estimated from angled photos; there is no top-down photo.
+- Equipment at the front corners is simplified. No weapon is visible on the remote station in delivery photos, so no barrel was added.
+- Some of the vehicles are plain green, some camouflaged. The model has three-colour camouflage in green, brown and black; the hull and launch boxes are patched, the mast, radar and track units are plain. Patch positions are by eye from photos. The camouflage exists only in the colour files; a `renksiz_STL` print is painted by hand.
+- The connections and lift arms on the inner faces of the boxes are simplified.
+- Deliberately left out: company and product logos, lettering, flag, cables and hoses.
+
+## Files and regenerating
+
+`hisar_a.py` (manifold3d, numpy, fontTools; Arial Bold from Windows for lettering) produces the STLs; `hisar_a_blender.py` produces the colour models, the `hisar_a.blend` file and the renders. `ortak.py` holds the joint, lettering, stand and export helpers.
+
+```
+python hisar_a.py
+blender --background --factory-startup --python hisar_a_blender.py -- .
+```
+
+## Photo sources
+
+Used for reference only, not in the folder.
+
+- [Akşam, 7 May 2021 delivery gallery](https://cdnarchive.aksam.com.tr/fotogaleri/galeri/2021/05/07/0705202116203859637e997d02.jpg)
+- [Star, 2021 delivery (side view)](https://imgscdn.stargazete.com/imgsdisk/2021/05/07/24465517.jpg)
+- [Sabah, 7 May 2021 (front low 3/4)](https://isbh.tmgrup.com.tr/sb/album/2021/05/07/1620385857104.jpg)
+- [DefenceTurk (right side in the field)](https://www.defenceturk.net/wp-content/uploads/2024/06/hisar-1.jpg)
+- [Army Recognition, July 2021 delivery news (front 3/4)](https://www.armyrecognition.com/archives/archives-land-defense/2021/hisar-a-air-defense-missile-system-has-been-delivered-to-turkish-army)
+- [Merhaba Haber, Konya, October 2021 (rear)](https://d.merhabahaber.com/other/2021/10/08/hisar-ahava-savunma-sistemi-konyada-sergilendi-5638-dhaphoto1-001.jpg)
+- [M5 Dergi infographic](https://m5dergi.com/wp-content/uploads/2021/07/98-1.jpg)
+
+## License
+
+Code is MIT (`LICENSE`), models and images are CC BY 4.0 (`LICENSE-MODELS`).
+
+---
+
+<a id="turkce"></a>
+
 # HİSAR A+ otonom fırlatma aracı: 1:72 3D baskı maketi
 
 > **Baskı öncesi** · [Güncel parça ayarları ve 3MF dosyaları](BASKI.md). Aşağıdaki yön, destek veya kenarlık önerileri farklıysa güncel tabloyu kullanın.
@@ -6,8 +138,6 @@
 > Ölçüler ve ayrıntılar kamuya açık sayfa ve fotoğraflardan çıkarılmıştır; teknik referans olarak kullanılmamalıdır.
 
 Paletli HİSAR A+ otonom fırlatma aracının durağan, yalnız dış görünüşü gösteren maketi. Fırlatma kutuları atış konumunda diktir.
-
-![3/4 görünüm](render_34.png)
 
 ## Hizmette olduğunun kaynağı
 
@@ -67,8 +197,6 @@ Sabit geçmelerde her yanda 0,13 mm, radar piminde 0,2 mm boşluk vardır. Ağı
 
 Palet yuvalarının altında cidar yaklaşık 1 mm'dir, pimi zorlamayın.
 
-![montaj kesitleri](render_montaj.png)
-
 ## Montaj sırası
 
 1. Paletleri alt tekneye yandan takın. D pim arkada kalır.
@@ -78,13 +206,6 @@ Palet yuvalarının altında cidar yaklaşık 1 mm'dir, pimi zorlamayın.
 5. Maketi standa oturtun; paletler yuvalarına girer.
 
 **Yapıştırma.** Paletlerin, üst gövdenin, fırlatma kutularının ve direğin pimlerine yapıştırıcı sürün. Radarı yapıştırmayın, dönsün diye serbest kalır. Maketi de standa yapıştırmayın.
-
-![parçalar](render_parcalar.png)
-
-| ![ön yakın plan](render_detay_on.png) | ![arka yakın plan](render_detay_arka.png) |
-|---|---|
-
-![stand](render_stand.png)
 
 ## Emin olunmayanlar
 
